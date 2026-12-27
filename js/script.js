@@ -1,0 +1,1 @@
+// ATHLETIQ - Funciones JavaScript
