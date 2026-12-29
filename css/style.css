@@ -1,4 +1,7 @@
-/* ATHLETIQ - Estilos globales */
+
+/* =====================================
+   ATHLETIQ - ESTILOS GLOBALES
+===================================== */
 
 * {
     margin: 0;
@@ -12,7 +15,9 @@ body {
     color: #222222;
 }
 
-/* Cabecera y menú */
+/* =====================================
+   CABECERA Y MENÚ
+===================================== */
 
 .cabecera {
     background-color: rgb(5, 41, 104);
@@ -25,6 +30,8 @@ body {
     font-size: 28px;
     font-weight: bold;
     margin-right: 40px;
+    color: #ffffff;
+    text-decoration: none;
 }
 
 .menu {
@@ -50,7 +57,9 @@ body {
     color: #2ecc71;
 }
 
-/* Secciones */
+/* =====================================
+   SECCIONES Y TEXTOS
+===================================== */
 
 section {
     padding: 40px 20px;
@@ -75,6 +84,7 @@ h3 {
 
 p {
     margin-bottom: 15px;
+    line-height: 1.6;
 }
 
 a {
@@ -85,7 +95,9 @@ a:hover {
     color: #2ecc71;
 }
 
-/* Página principal */
+/* =====================================
+   PÁGINA PRINCIPAL
+===================================== */
 
 .principal {
     background-color: #f5f6fa;
@@ -94,7 +106,7 @@ a:hover {
 }
 
 .principal p {
-    width: 700px;
+    max-width: 700px;
     margin: 0 auto 15px auto;
 }
 
@@ -120,7 +132,9 @@ a:hover {
     border-bottom: 1px solid #dddddd;
 }
 
-/* Pie */
+/* =====================================
+   PIE DE PÁGINA
+===================================== */
 
 .pie {
     background-color: rgb(5, 41, 104);
@@ -136,7 +150,10 @@ a:hover {
 .pie a:hover {
     color: #2ecc71;
 }
-/* Tablas */
+
+/* =====================================
+   TABLAS
+===================================== */
 
 table {
     width: 100%;
@@ -156,10 +173,13 @@ td {
     border-bottom: 1px solid #dddddd;
 }
 
-/* Formularios */
+/* =====================================
+   FORMULARIOS
+===================================== */
 
 form {
     width: 500px;
+    max-width: 100%;
     margin: 0 auto;
     padding: 20px;
     border: 1px solid #dddddd;
@@ -171,16 +191,7 @@ label {
     color: rgb(5, 41, 104);
 }
 
-input {
-    width: 100%;
-    padding: 10px;
-    margin-top: 5px;
-    margin-bottom: 15px;
-    border: 1px solid #dddddd;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 16px;
-}
-
+input,
 textarea {
     width: 100%;
     padding: 10px;
@@ -197,6 +208,7 @@ button {
     padding: 10px 20px;
     border: 1px solid rgb(5, 41, 104);
     font-size: 16px;
+    cursor: pointer;
 }
 
 button:hover {
@@ -204,9 +216,8 @@ button:hover {
     color: #ffffff;
 }
 
-
 /* =====================================
-   PAGINAS DE EMPRESA, EQUIPO Y PERFIL
+   EMPRESA, EQUIPO Y PERFIL
 ===================================== */
 
 .page-header {
@@ -243,7 +254,9 @@ button:hover {
     line-height: 1.7;
 }
 
-/* Tarjetas del equipo */
+/* =====================================
+   TARJETAS DEL EQUIPO
+===================================== */
 
 .team-grid {
     display: grid;
@@ -255,13 +268,15 @@ button:hover {
 .team-card {
     background-color: #f5f6fa;
     border: 1px solid #dddddd;
+    border-top: 4px solid #2ecc71;
     border-radius: 10px;
     padding: 25px;
-    transition: transform 0.3s;
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .team-card:hover {
     transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.10);
 }
 
 .team-card h3 {
@@ -277,26 +292,33 @@ button:hover {
     font-weight: bold;
 }
 
-/* Botones */
+/* =====================================
+   BOTONES
+===================================== */
 
 .btn {
     display: inline-block;
-    background-color: rgb(5, 41, 104);
+    background-color: #2ecc71;
     color: #ffffff;
     padding: 12px 22px;
     text-decoration: none;
     border-radius: 5px;
     margin-top: 10px;
+    font-weight: bold;
+    transition: background-color 0.3s;
 }
 
 .btn:hover {
-    background-color: #2ecc71;
+    background-color: rgb(5, 41, 104);
     color: #ffffff;
 }
 
-/* Adaptación a móviles */
+/* =====================================
+   ADAPTACIÓN A MÓVILES
+===================================== */
 
 @media (max-width: 600px) {
+
     .page-header h1 {
         font-size: 30px;
     }
@@ -307,5 +329,23 @@ button:hover {
 
     .team-grid {
         grid-template-columns: 1fr;
+    }
+
+    .cabecera {
+        text-align: center;
+    }
+
+    .logo {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+
+    .menu li {
+        margin: 5px;
+    }
+
+    .apartado {
+        width: 100%;
+        margin: 10px 0;
     }
 }
