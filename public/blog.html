@@ -4,21 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog y Noticias — ATHLETIQ</title>
-    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
     <header class="cabecera">
-        <div class="logo">ATHLETIQ</div>
+        <p class="logo">ATHLETIQ</p>
         <nav class="menu">
             <ul>
                 <li><a href="../index.html">Inicio</a></li>
-                <li><a href="./producto.html">Producto</a></li>
-                <li><a href="./startup.html">Startup</a></li>
-                <li><a href="./equipo.html">Equipo</a></li>
-                <li><a href="./blog.html">Blog</a></li>
-                <li><a href="./socios.html">Socios</a></li>
-                <li><a href="./contacto.html">Contacto</a></li>
-                <li><a href="./legal-faq.html">FAQ y Legal</a></li>
+                <li><a href="product.html">Producto</a></li>
+                <li><a href="about.html">Empresa</a></li>
+                <li><a href="team.html">Equipo</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="partners.html">Socios</a></li>
+                <li><a href="contact.html">Contacto</a></li>
             </ul>
         </nav>
     </header>
@@ -29,40 +28,40 @@
             <p>Novedades de ATHLETIQ, análisis de rendimiento deportivo, casos de uso y evolución técnica de nuestra aplicación web estática en el lado del cliente.</p>
         </section>
 
-        <section>
+        <section class="content-section">
             <h2>Publicaciones recientes</h2>
+            <div class="team-grid">
+                <article class="team-card">
+                    <h3>Arquitectura cliente-servidor y desarrollo front-end en ATHLETIQ</h3>
+                    <p><b>Fecha:</b> 15 de diciembre de 2026 | <i>Categoría:</i> Tecnología y desarrollo web</p>
+                    <p>En una arquitectura cliente-servidor, el cliente solicita la página web y el servidor envía la respuesta con los archivos necesarios para visualizarla en el navegador. En ATHLETIQ trabajamos la parte del cliente, es decir, el front-end, combinando tres tecnologías básicas:</p>
+                    <ul>
+                        <li><b>HTML:</b> define el esqueleto y los elementos semánticos como <code>&lt;section&gt;</code> y <code>&lt;article&gt;</code>.</li>
+                        <li><b>CSS:</b> actúa como la piel mediante reglas con selector y bloque de declaraciones aplicadas en cascada.</li>
+                        <li><b>JavaScript:</b> aporta el comportamiento en el navegador interactuando con el árbol del DOM.</li>
+                    </ul>
+                    <a class="btn" href="product.html">Conocer el producto</a>
+                </article>
 
-            <article class="tarjeta-item">
-                <h3>Arquitectura cliente-servidor y desarrollo front-end en ATHLETIQ</h3>
-                <p><b>Fecha:</b> 15 de diciembre de 2026 | <i>Categoría:</i> Tecnología y desarrollo web</p>
-                <p>En una arquitectura cliente-servidor, el cliente solicita la página web y el servidor envía la respuesta HTML para que el navegador la muestre[cite: 8, 29]. Al trabajar con HTML, CSS y JavaScript interpretados por el navegador en el lado del cliente, construimos una aplicación web estática rápida y mantenible[cite: 14, 17].</p>
-                <ul>
-                    <li><b>HTML:</b> define el esqueleto y los elementos semánticos como <code>&lt;section&gt;</code> y <code>&lt;article&gt;</code>[cite: 16, 24].</li>
-                    <li><b>CSS:</b> actúa como la piel mediante reglas con selector y bloque de declaraciones aplicadas en cascada[cite: 17, 74].</li>
-                    <li><b>JavaScript:</b> aporta el comportamiento en el navegador interactuando con el árbol del DOM[cite: 18, 31].</li>
-                </ul>
-                <a href="./producto.html">Conocer el producto</a>
-            </article>
+                <article class="team-card">
+                    <h3>Organización de archivos y rutas relativas en el proyecto</h3>
+                    <p><b>Fecha:</b> 2 de diciembre de 2026 | <i>Categoría:</i> Hitos del proyecto</p>
+                    <p>Separar los estilos en un archivo CSS externo enlazado con <code>&lt;link&gt;</code> permite actualizar el diseño de todo el sitio desde un único lugar y reutilizar la hoja en todas las páginas. Para que los enlaces funcionen, las rutas relativas deben calcularse desde la carpeta de cada archivo: con <code>./</code> se accede a la misma carpeta y con <code>../</code> se sube un nivel. Una ruta mal escrita provoca un error 404 y puede dejar la página sin estilos o sin navegación.</p>
+                    <a class="btn" href="about.html">Ver estructura de la empresa</a>
+                </article>
 
-            <article class="tarjeta-item">
-                <h3>Organización de archivos y rutas relativas en el proyecto</h3>
-                <p><b>Fecha:</b> 2 de diciembre de 2026 | <i>Categoría:</i> Hitos del proyecto</p>
-                <p>Separar los estilos en un archivo CSS externo enlazado con <code>&lt;link&gt;</code> permite actualizar la apariencia de varias páginas sin repetir reglas en cada HTML[cite: 17, 78]. Para enlazar recursos entre carpetas usamos rutas relativas con <code>./</code> (directorio actual) y <code>../</code> (directorio padre)[cite: 51].</p>
-                <a href="./startup.html">Ver estructura de la startup</a>
-            </article>
-
-            <article class="tarjeta-item">
-                <h3>Caso de uso: seguimiento de sesiones deportivas para clubes y usuarios</h3>
-                <p><b>Fecha:</b> 18 de noviembre de 2026 | <i>Categoría:</i> Casos de uso</p>
-                <p>Centralizar entrenamientos, objetivos semanales y métricas de progreso ayuda a organizar la planificación deportiva de forma clara y accesible desde cualquier navegador.</p>
-                <a href="./contacto.html">Solicitar una demostración</a>
-            </article>
+                <article class="team-card">
+                    <h3>Caso de uso: seguimiento de sesiones deportivas para clubes y usuarios</h3>
+                    <p><b>Fecha:</b> 18 de noviembre de 2026 | <i>Categoría:</i> Casos de uso</p>
+                    <p>Centralizar entrenamientos, objetivos semanales y métricas de progreso ayuda a organizar la planificación y a comparar la evolución de cada deportista a lo largo de la temporada. Esta visión ordenada de los datos permite detectar mejoras, ajustar cargas de trabajo y compartir conclusiones con el cuerpo técnico de forma clara.</p>
+                    <a class="btn" href="contact.html">Solicitar una demostración</a>
+                </article>
+            </div>
         </section>
     </main>
 
     <footer class="pie">
-        <p>ATHLETIQ — Aplicación web corporativa</p>
-        <p><a href="./legal-faq.html">Condiciones de uso, privacidad, aviso legal y FAQ</a> | <a href="./contacto.html">Contacto</a></p>
+        <p>© 2026 ATHLETIQ. Todos los derechos reservados. · <a href="contact.html">Contacto</a></p>
     </footer>
 </body>
 </html>
