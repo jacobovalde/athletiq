@@ -5,21 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Socios y Ecosistema — ATHLETIQ</title>
-    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
     <header class="cabecera">
-        <div class="logo">ATHLETIQ</div>
+        <p class="logo">ATHLETIQ</p>
         <nav class="menu">
             <ul>
                 <li><a href="../index.html">Inicio</a></li>
-                <li><a href="./producto.html">Producto</a></li>
-                <li><a href="./startup.html">Startup</a></li>
-                <li><a href="./equipo.html">Equipo</a></li>
-                <li><a href="./blog.html">Blog</a></li>
-                <li><a href="./socios.html">Socios</a></li>
-                <li><a href="./contacto.html">Contacto</a></li>
-                <li><a href="./legal-faq.html">FAQ y Legal</a></li>
+                <li><a href="product.html">Producto</a></li>
+                <li><a href="about.html">Empresa</a></li>
+                <li><a href="team.html">Equipo</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="partners.html">Socios</a></li>
+                <li><a href="contact.html">Contacto</a></li>
             </ul>
         </nav>
     </header>
@@ -30,73 +29,51 @@
             <p>Organizaciones y plataformas tecnológicas y deportivas reales que forman parte o complementan el ecosistema de ATHLETIQ.</p>
         </section>
 
-        <section>
+        <section class="content-section">
             <h2>Empresas del ecosistema (4 socios reales)</h2>
-
-            <article class="tarjeta-item">
-                <h3>1. Garmin</h3>
-                <p><b>Relevancia para ATHLETIQ:</b> Referente en dispositivos wearables y métricas de actividad física y entrenamiento, útil como referencia de datos deportivos y conectividad con servicios externos[cite: 6].</p>
-                <a href="https://www.garmin.com/" target="_blank" rel="noopener noreferrer">Sitio web oficial de Garmin</a>
-            </article>
-
-            <article class="tarjeta-item">
-                <h3>2. Strava</h3>
-                <p><b>Relevancia para ATHLETIQ:</b> Plataforma digital de seguimiento de entrenamientos y comunidad deportiva que sirve como referencia de experiencia de usuario, análisis y progresión[cite: 6].</p>
-                <a href="https://www.strava.com/" target="_blank" rel="noopener noreferrer">Sitio web oficial de Strava</a>
-            </article>
-
-            <article class="tarjeta-item">
-                <h3>3. Decathlon</h3>
-                <p><b>Relevancia para ATHLETIQ:</b> Empresa referente del sector deportivo y equipamiento, relevante para comprender las necesidades de deportistas amateur y federados y explorar posibles alianzas.</p>
-                <a href="https://www.decathlon.es/" target="_blank" rel="noopener noreferrer">Sitio web oficial de Decathlon</a>
-            </article>
-
-            <article class="tarjeta-item">
-                <h3>4. GitHub</h3>
-                <p><b>Relevancia para ATHLETIQ:</b> Plataforma clave para el control de versiones del código HTML, CSS y JavaScript, el trabajo colaborativo del equipo y la publicación mediante GitHub Pages.</p>
-                <a href="https://github.com/" target="_blank" rel="noopener noreferrer">Sitio web oficial de GitHub</a>
-            </article>
+            <div class="team-grid">
+                <article class="team-card">
+                    <h3>GitHub</h3>
+                    <p>Plataforma de alojamiento de repositorios Git para control de versiones, trabajo en equipo y publicación de proyectos.</p>
+                    <p><a href="https://github.com" target="_blank" rel="noopener">Visitar github.com</a></p>
+                </article>
+                <article class="team-card">
+                    <h3>Visual Studio Code</h3>
+                    <p>Editor de código gratuito de Microsoft con soporte para HTML, CSS y JavaScript, terminal integrada y extensiones.</p>
+                    <p><a href="https://code.visualstudio.com" target="_blank" rel="noopener">Visitar code.visualstudio.com</a></p>
+                </article>
+                <article class="team-card">
+                    <h3>MDN Web Docs</h3>
+                    <p>Documentación de referencia de Mozilla sobre HTML, CSS, JavaScript y APIs del navegador.</p>
+                    <p><a href="https://developer.mozilla.org" target="_blank" rel="noopener">Visitar developer.mozilla.org</a></p>
+                </article>
+                <article class="team-card">
+                    <h3>W3Schools</h3>
+                    <p>Tutoriales y referencias prácticas de HTML, CSS y JavaScript para aprender desarrollo web.</p>
+                    <p><a href="https://www.w3schools.com" target="_blank" rel="noopener">Visitar w3schools.com</a></p>
+                </article>
+            </div>
         </section>
 
-        <section class="sobre-nosotros">
-            <h2>Tabla resumen de socios</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Socio</th>
-                        <th>Ámbito</th>
-                        <th>Aporte a ATHLETIQ</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Garmin</td>
-                        <td>Wearables y métricas deportivas</td>
-                        <td>Referencia de datos y servicios de terceros</td>
-                    </tr>
-                    <tr>
-                        <td>Strava</td>
-                        <td>Plataforma de actividad y análisis</td>
-                        <td>Modelo de seguimiento y análisis de entrenamientos</td>
-                    </tr>
-                    <tr>
-                        <td>Decathlon</td>
-                        <td>Equipamiento y sector deportivo</td>
-                        <td>Contexto de mercado y comunidad deportista</td>
-                    </tr>
-                    <tr>
-                        <td>GitHub</td>
-                        <td>Control de versiones y hosting estático</td>
-                        <td>Gestión del repositorio y despliegue en GitHub Pages</td>
-                    </tr>
-                </tbody>
-            </table>
+        <section class="content-section">
+            <h2>Modelo de colaboración</h2>
+            <p>ATHLETIQ busca alianzas con clubes, centros deportivos y proveedores de tecnología para integrar datos de rendimiento y mejorar la experiencia de entrenadores y deportistas. La colaboración se organiza en tres líneas:</p>
+            <ul>
+                <li><b>Clubes y academias:</b> adopción de la plataforma para el seguimiento de sesiones y métricas.</li>
+                <li><b>Proveedores tecnológicos:</b> integración de herramientas de análisis y visualización de datos.</li>
+                <li><b>Centros de formación:</b> difusión de buenas prácticas en tecnología deportiva.</li>
+            </ul>
+        </section>
+
+        <section class="content-section">
+            <h2>Cómo trabajar con nosotros</h2>
+            <p>Si tu organización quiere formar parte del ecosistema ATHLETIQ, escríbenos a través de la página de contacto y te responderemos con los siguientes pasos.</p>
+            <a class="btn" href="contact.html">Contactar con ATHLETIQ</a>
         </section>
     </main>
 
     <footer class="pie">
-        <p>ATHLETIQ — Aplicación web corporativa</p>
-        <p><a href="./legal-faq.html">Condiciones de uso, privacidad, aviso legal y FAQ</a> | <a href="./contacto.html">Contacto</a></p>
+        <p>© 2026 ATHLETIQ. Todos los derechos reservados. · <a href="contact.html">Contacto</a></p>
     </footer>
 </body>
 </html>
