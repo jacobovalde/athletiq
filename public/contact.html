@@ -1,1 +1,164 @@
-<!-- Contacto ATHLETIQ -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | ATHLETIQ</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .contact-form { display: grid; gap: 1rem; max-width: 640px; }
+        .contact-form .field { display: flex; flex-direction: column; gap: .3rem; }
+        .contact-form label { font-weight: 600; }
+        .contact-form .required { color: #c0392b; }
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea { font: inherit; padding: .6rem .7rem; border: 1px solid #aab4bf; border-radius: 6px; }
+        .contact-form textarea { min-height: 140px; resize: vertical; }
+        .contact-form .field.invalid input,
+        .contact-form .field.invalid select,
+        .contact-form .field.invalid textarea { border-color: #c0392b; }
+        .contact-form .error-msg { color: #c0392b; font-size: .9rem; min-height: 1em; }
+        .contact-form .checkbox { flex-direction: row; align-items: flex-start; gap: .5rem; }
+        .contact-form .checkbox input { margin-top: .25rem; }
+        .form-feedback { max-width: 640px; padding: 1rem; border-radius: 6px; margin-bottom: 1rem; display: none; }
+        .form-feedback.success { display: block; background: #e6f6ec; color: #1e6b3a; border: 1px solid #9fd8b3; }
+        .form-feedback.error { display: block; background: #fdecea; color: #922b21; border: 1px solid #f1aaa2; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="../index.html" class="logo">ATHLETIQ</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="product.html">Producto</a></li>
+                <li><a href="about.html">Empresa</a></li>
+                <li><a href="team.html">Equipo</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="partners.html">Socios</a></li>
+                <li><a href="contact.html" class="active">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1>Contacto</h1>
+            <p>¿Quieres información, resolver una duda o solicitar una demostración de ATHLETIQ? Escríbenos.</p>
+        </section>
+
+        <section class="content-section">
+            <div id="feedback" class="form-feedback" role="status" aria-live="polite"></div>
+
+            <form id="contact-form" class="contact-form" novalidate>
+                <div class="field">
+                    <label for="nombre">Nombre completo <span class="required">*</span></label>
+                    <input type="text" id="nombre" name="nombre" autocomplete="name" maxlength="80">
+                    <span class="error-msg" id="error-nombre"></span>
+                </div>
+
+                <div class="field">
+                    <label for="email">Correo electrónico <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" autocomplete="email">
+                    <span class="error-msg" id="error-email"></span>
+                </div>
+
+                <div class="field">
+                    <label for="empresa">Empresa o club (opcional)</label>
+                    <input type="text" id="empresa" name="empresa" autocomplete="organization" maxlength="100">
+                </div>
+
+                <div class="field">
+                    <label for="motivo">Motivo de contacto <span class="required">*</span></label>
+                    <select id="motivo" name="motivo">
+                        <option value="">Selecciona una opción</option>
+                        <option value="informacion">Información general</option>
+                        <option value="consulta">Consulta sobre el producto</option>
+                        <option value="demo">Solicitar una demostración</option>
+                        <option value="colaboracion">Colaboración o alianzas</option>
+                    </select>
+                    <span class="error-msg" id="error-motivo"></span>
+                </div>
+
+                <div class="field">
+                    <label for="mensaje">Mensaje <span class="required">*</span></label>
+                    <textarea id="mensaje" name="mensaje" maxlength="1000"></textarea>
+                    <span class="error-msg" id="error-mensaje"></span>
+                </div>
+
+                <div class="field checkbox">
+                    <input type="checkbox" id="privacidad" name="privacidad">
+                    <label for="privacidad">He leído y acepto la política de privacidad. <span class="required">*</span></label>
+                    <span class="error-msg" id="error-privacidad"></span>
+                </div>
+
+                <button type="submit" class="btn">Enviar mensaje</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ATHLETIQ. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        (function () {
+            var form = document.getElementById('contact-form');
+            var feedback = document.getElementById('feedback');
+            var regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+            var reglas = {
+                nombre: { valida: function (v) { return v.trim().length >= 2; }, texto: 'Introduce tu nombre (mínimo 2 caracteres).' },
+                email: { valida: function (v) { return regexEmail.test(v.trim()); }, texto: 'Introduce un correo electrónico válido.' },
+                motivo: { valida: function (v) { return v !== ''; }, texto: 'Selecciona un motivo de contacto.' },
+                mensaje: { valida: function (v) { return v.trim().length >= 10; }, texto: 'El mensaje debe tener al menos 10 caracteres.' },
+                privacidad: { valida: function (el) { return el.checked; }, texto: 'Debes aceptar la política de privacidad.' }
+            };
+
+            function valorDe(campo) {
+                return campo.type === 'checkbox' ? campo : campo.value;
+            }
+
+            function validarCampo(nombre) {
+                var campo = form.elements[nombre];
+                var grupo = campo.closest('.field');
+                var ok = reglas[nombre].valida(valorDe(campo));
+                grupo.classList.toggle('invalid', !ok);
+                document.getElementById('error-' + nombre).textContent = ok ? '' : reglas[nombre].texto;
+                return ok;
+            }
+
+            Object.keys(reglas).forEach(function (nombre) {
+                var campo = form.elements[nombre];
+                campo.addEventListener('blur', function () { validarCampo(nombre); });
+                campo.addEventListener('input', function () {
+                    if (campo.closest('.field').classList.contains('invalid')) validarCampo(nombre);
+                });
+            });
+
+            form.addEventListener('submit', function (evento) {
+                evento.preventDefault();
+                var primerError = null;
+
+                Object.keys(reglas).forEach(function (nombre) {
+                    if (!validarCampo(nombre) && !primerError) primerError = form.elements[nombre];
+                });
+
+                if (primerError) {
+                    feedback.className = 'form-feedback error';
+                    feedback.textContent = 'Revisa los campos marcados antes de enviar el formulario.';
+                    primerError.focus();
+                    return;
+                }
+
+                // Solo cliente: no se envía a ningún servidor.
+                var nombreUsuario = form.elements.nombre.value.trim();
+                form.reset();
+                feedback.className = 'form-feedback success';
+                feedback.textContent = 'Gracias, ' + nombreUsuario + '. Hemos recibido tu mensaje y te responderemos pronto.';
+            });
+        })();
+    </script>
+</body>
+</html>
